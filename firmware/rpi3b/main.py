@@ -8,9 +8,18 @@ Then open http://localhost:8080 (or http://<rpi-ip>:8080 from phone).
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
+import sys
 
-from .runtime import CoPilotRuntime
-from .web_hud import create_server
+if __package__ in (None, ""):
+    repo_root = str(Path(__file__).resolve().parents[2])
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
+    from firmware.rpi3b.runtime import CoPilotRuntime
+    from firmware.rpi3b.web_hud import create_server
+else:
+    from .runtime import CoPilotRuntime
+    from .web_hud import create_server
 
 
 def main() -> None:

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local runtime logs (keep README.md)
+logs/sil/*.json
+logs/sil/*.csv
+logs/hil/*.json
+logs/hil/*.csv
+logs/track/*.json
+logs/track/*.csv

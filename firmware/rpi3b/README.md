@@ -1,11 +1,15 @@
 # firmware/rpi3b
 
-Каталог для основного контроллера прототипа на **Raspberry Pi 3B** (Этап 2):
-- Демон `pigpio` для hardware PWM (`BTS7960`) и стабильного опроса ультразвука
-- Драйверы TF-Luna / TFmini-S, HC-SR04, MPU-6050, MQ-3 (через `ADS1115` или `DO`), MAX30102, TTP223, HX711
-- Управление драйвером BTS7960 + концевики + плавный пуск + ограничение тока
-- Прерывание отмены / педали газа / детектор «ноги водителя» HX711 (FR-4 ≤ 150 мс) + аппаратный E-Stop
-- Power-On Self-Test (POST), Watchdog цикла и блокировка на стоянке (FR-6)
-- Переиспользование логики из [sim/python_ttc/state_machine.py](../../sim/python_ttc/state_machine.py)
+Каталог для основного контроллера прототипа на **Raspberry Pi 3B** (работает и на ПК в режиме `BENCH_MOCK` без железа):
+- `adapters.py` — подключаемые адаптеры входов и выходов (`MockInputAdapter`, `VirtualActuatorAdapter`, интерфейсы под будущие `HC-SR04`, `TF-Luna`, `servo/BTS7960`).
+- `runtime.py` — единый цикл управления `CoPilotRuntime`, напрямую переиспользующий [sim/python_ttc/state_machine.py](../../sim/python_ttc/state_machine.py).
+- `web_hud.py` — встроенная **Wi-Fi веб-панель** (замена OLED 0.96", только стандартная библиотека Python): TTC, PWM, LED/зуммер, E-Stop, ползунки имитации датчиков и живой DSSAD-журнал.
+- `main.py` — точка входа.
 
-Статус: **не реализовано** (будет создано на Этапе 2).
+## Запуск (на ПК или Raspberry Pi 3B)
+
+```powershell
+python -m firmware.rpi3b.main --port 8080
+```
+
+Открыть в браузере или с телефона (в той же Wi-Fi сети): `http://localhost:8080` или `http://<IP-Raspberry-Pi>:8080`.
